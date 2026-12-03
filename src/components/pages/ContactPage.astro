@@ -1,0 +1,165 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import type { Locale } from '../../i18n/ui';
+import { t } from '../../i18n/ui';
+import { pagePath } from '../../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = t(locale);
+const path = pagePath(locale, 'contact');
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: copy.contact.title,
+  description: copy.contact.lead,
+  url: new URL(path, Astro.site).toString(),
+  mainEntity: {
+    '@type': 'Organization',
+    name: 'TrueLogic',
+    email: 'hello@truelogic.tech',
+    url: 'https://truelogic.tech',
+  },
+};
+---
+
+<BaseLayout
+  locale={locale}
+  title={copy.contact.title}
+  description={copy.contact.lead}
+  path={path}
+  current="contact"
+  jsonLd={jsonLd}
+>
+  <section class="page-hero section">
+    <div class="container narrow">
+      <p class="section-kicker">TrueLogic</p>
+      <h1 class="page-title reveal">{copy.contact.title}</h1>
+      <p class="section-lead reveal reveal-delay-1">{copy.contact.lead}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container contact-grid">
+      <form class="contact-form" action="mailto:hello@truelogic.tech" method="post" enctype="text/plain">
+        <label>
+          <span>{copy.contact.formName}</span>
+          <input type="text" name="name" autocomplete="name" required />
+        </label>
+        <label>
+          <span>{copy.contact.formEmail}</span>
+          <input type="email" name="email" autocomplete="email" required />
+        </label>
+        <label>
+          <span>{copy.contact.formCompany}</span>
+          <input type="text" name="company" autocomplete="organization" />
+        </label>
+        <label>
+          <span>{copy.contact.formMessage}</span>
+          <textarea name="message" rows="6" required></textarea>
+        </label>
+        <button class="btn btn-primary" type="submit">{copy.contact.formSubmit}</button>
+        <p class="hint">{copy.contact.formHint}</p>
+      </form>
+
+      <aside class="direct">
+        <h2>{copy.contact.directHeading}</h2>
+        <a href="mailto:hello@truelogic.tech">{copy.contact.emailLabel}</a>
+        <p>{copy.contact.responseNote}</p>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    padding-bottom: 1rem;
+  }
+
+  .page-title {
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    max-width: 10ch;
+  }
+
+  .narrow {
+    max-width: 48rem;
+  }
+
+  .contact-grid {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .contact-form {
+    display: grid;
+    gap: 1rem;
+    max-width: 36rem;
+  }
+
+  label {
+    display: grid;
+    gap: 0.4rem;
+    font-weight: 650;
+    font-size: 0.92rem;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 0.85rem;
+    background: rgba(255, 255, 255, 0.75);
+    padding: 0.85rem 1rem;
+    color: var(--ink);
+  }
+
+  input:focus,
+  textarea:focus {
+    outline: 2px solid rgba(11, 110, 106, 0.35);
+    outline-offset: 1px;
+    border-color: rgba(11, 110, 106, 0.45);
+  }
+
+  .hint {
+    color: var(--ink-muted);
+    font-size: 0.9rem;
+    font-weight: 400;
+  }
+
+  .direct {
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid var(--line);
+    align-self: start;
+  }
+
+  .direct h2 {
+    font-size: 1.2rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .direct a {
+    display: inline-block;
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-decoration: none;
+    color: var(--brand-deep);
+  }
+
+  .direct p {
+    margin-top: 0.85rem;
+    color: var(--ink-muted);
+  }
+
+  @media (min-width: 900px) {
+    .contact-grid {
+      grid-template-columns: 1.3fr 0.7fr;
+      align-items: start;
+    }
+  }
+</style>

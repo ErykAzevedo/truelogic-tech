@@ -1,0 +1,175 @@
+---
+import type { Locale } from '../i18n/ui';
+import { t } from '../i18n/ui';
+import { pagePath } from '../i18n/utils';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+
+interface Props {
+  locale: Locale;
+  current?: 'home' | 'about' | 'services' | 'contact';
+}
+
+const { locale, current = 'home' } = Astro.props;
+const copy = t(locale);
+
+const links = [
+  { id: 'home' as const, href: pagePath(locale), label: copy.nav.home },
+  { id: 'about' as const, href: pagePath(locale, 'about'), label: copy.nav.about },
+  { id: 'services' as const, href: pagePath(locale, 'services'), label: copy.nav.services },
+  { id: 'contact' as const, href: pagePath(locale, 'contact'), label: copy.nav.contact },
+];
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href={pagePath(locale)} aria-label={`${copy.meta.siteName} home`}>
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">
+        <span class="brand-name">TrueLogic</span>
+        <span class="brand-tag">{copy.meta.tagline}</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Primary">
+      {links.map((link) => (
+        <a
+          href={link.href}
+          class:list={['nav-link', { active: current === link.id }]}
+          aria-current={current === link.id ? 'page' : undefined}
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="header-end">
+      <LanguageSwitcher locale={locale} />
+      <a class="btn btn-primary header-cta" href={pagePath(locale, 'contact')}>{copy.nav.contact}</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    border-bottom: 1px solid rgba(16, 32, 39, 0.06);
+    background: rgba(243, 246, 248, 0.78);
+    backdrop-filter: blur(14px);
+  }
+
+  .header-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    min-height: 4.25rem;
+    padding-block: 0.65rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    min-width: 0;
+  }
+
+  .brand:hover {
+    color: inherit;
+  }
+
+  .brand-mark {
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 0.7rem;
+    background:
+      linear-gradient(145deg, #1f8a7a 0%, #0b6e6a 55%, #0a3f4d 100%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2), 0 10px 24px rgba(11, 110, 106, 0.28);
+    flex: none;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .brand-mark::after {
+    content: "";
+    position: absolute;
+    inset: 28% 22% 28% 42%;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.88);
+    transform: skewX(-18deg);
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .brand-name {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 760;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .brand-tag {
+    margin-top: 0.2rem;
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .nav {
+    display: none;
+    gap: 0.25rem;
+  }
+
+  .nav-link {
+    padding: 0.45rem 0.75rem;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .nav-link:hover,
+  .nav-link.active {
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.7);
+  }
+
+  .header-end {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.65rem;
+  }
+
+  .header-cta {
+    display: none;
+    min-height: 2.5rem;
+    padding-inline: 1rem;
+    font-size: 0.9rem;
+  }
+
+  @media (min-width: 880px) {
+    .header-inner {
+      grid-template-columns: auto 1fr auto;
+    }
+
+    .nav {
+      display: inline-flex;
+      justify-content: center;
+    }
+
+    .header-cta {
+      display: inline-flex;
+    }
+  }
+</style>

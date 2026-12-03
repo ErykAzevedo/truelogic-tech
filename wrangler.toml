@@ -1,0 +1,5 @@
+# Cloudflare Pages — Astro static output
+# Deploy: npm run build && npx wrangler pages deploy dist --project-name=truelogic-tech
+name = "truelogic-tech"
+compatibility_date = "2025-11-01"
+pages_build_output_dir = "dist"

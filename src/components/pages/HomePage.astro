@@ -1,0 +1,228 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../Hero.astro';
+import type { Locale } from '../../i18n/ui';
+import { t } from '../../i18n/ui';
+import { pagePath } from '../../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = t(locale);
+const path = pagePath(locale);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'TrueLogic',
+    url: 'https://truelogic.tech',
+    logo: 'https://truelogic.tech/favicon.svg',
+    description: copy.meta.description,
+    email: 'hello@truelogic.tech',
+    slogan: copy.meta.tagline,
+    sameAs: [],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'TrueLogic Custom Software',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+      description: 'Custom software development engagement',
+    },
+    provider: {
+      '@type': 'Organization',
+      name: 'TrueLogic',
+      url: 'https://truelogic.tech',
+    },
+    description: copy.meta.description,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'TrueLogic',
+    url: 'https://truelogic.tech',
+    inLanguage: ['en', 'es', 'pt'],
+    description: copy.meta.description,
+  },
+];
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${copy.meta.siteName} — ${copy.meta.tagline}`}
+  description={copy.meta.description}
+  path={path}
+  current="home"
+  jsonLd={jsonLd}
+>
+  <Hero locale={locale} />
+
+  <section id="approach" class="section">
+    <div class="container">
+      <p class="section-kicker">{copy.meta.tagline}</p>
+      <h2 class="section-title">{copy.home.approachHeading}</h2>
+      <p class="section-lead">{copy.home.approachLead}</p>
+
+      <div class="pillars">
+        {copy.home.pillars.map((pillar, index) => (
+          <article class:list={['pillar', `reveal reveal-delay-${index + 1}`]}>
+            <h3>{pillar.title}</h3>
+            <p>{pillar.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section process-section">
+    <div class="container">
+      <p class="section-kicker">{copy.home.howKicker}</p>
+      <h2 class="section-title">{copy.home.howHeading}</h2>
+      <p class="section-lead">{copy.home.howLead}</p>
+
+      <ol class="steps">
+        {copy.home.steps.map((step, index) => (
+          <li class="step">
+            <span class="step-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <div>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section cta-band">
+    <div class="container cta-inner">
+      <div>
+        <h2>{copy.home.ctaBandHeading}</h2>
+        <p>{copy.home.ctaBandLead}</p>
+      </div>
+      <a class="btn btn-primary" href={pagePath(locale, 'contact')}>{copy.home.ctaBandButton}</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .pillars {
+    display: grid;
+    gap: 1.75rem;
+    margin-top: 2.5rem;
+  }
+
+  .pillar h3 {
+    font-size: 1.35rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .pillar p {
+    color: var(--ink-muted);
+    max-width: 34rem;
+  }
+
+  .process-section {
+    background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  }
+
+  .steps {
+    list-style: none;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .step:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .step-index {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 750;
+    color: var(--brand);
+    letter-spacing: -0.04em;
+  }
+
+  .step h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .step p {
+    color: var(--ink-muted);
+  }
+
+  .cta-band {
+    padding-top: 0;
+  }
+
+  .cta-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 2rem;
+    border-radius: var(--radius);
+    background:
+      linear-gradient(135deg, rgba(11, 110, 106, 0.12), rgba(255, 255, 255, 0.7));
+    border: 1px solid rgba(11, 110, 106, 0.16);
+    box-shadow: var(--shadow);
+  }
+
+  .cta-inner h2 {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+  }
+
+  .cta-inner p {
+    margin-top: 0.55rem;
+    color: var(--ink-muted);
+    max-width: 36rem;
+  }
+
+  @media (min-width: 800px) {
+    .pillars {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .steps {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .step {
+      grid-template-columns: 1fr;
+      border: none;
+      padding: 0;
+    }
+
+    .step:last-child {
+      border: none;
+    }
+
+    .cta-inner {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2.4rem 2.6rem;
+    }
+  }
+</style>

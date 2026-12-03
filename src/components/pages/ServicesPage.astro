@@ -1,0 +1,161 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import type { Locale } from '../../i18n/ui';
+import { t } from '../../i18n/ui';
+import { pagePath } from '../../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = t(locale);
+const path = pagePath(locale, 'services');
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: copy.services.title,
+  description: copy.services.lead,
+  itemListElement: copy.services.items.map((item, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    item: {
+      '@type': 'Service',
+      name: item.title,
+      description: item.body,
+      provider: {
+        '@type': 'Organization',
+        name: 'TrueLogic',
+        url: 'https://truelogic.tech',
+      },
+    },
+  })),
+};
+---
+
+<BaseLayout
+  locale={locale}
+  title={copy.services.title}
+  description={copy.services.lead}
+  path={path}
+  current="services"
+  jsonLd={jsonLd}
+>
+  <section class="page-hero section">
+    <div class="container narrow">
+      <p class="section-kicker">TrueLogic</p>
+      <h1 class="page-title reveal">{copy.services.title}</h1>
+      <p class="section-lead reveal reveal-delay-1">{copy.services.lead}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container services">
+      {copy.services.items.map((item, index) => (
+        <article class="service">
+          <span class="service-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+          <div>
+            <h2>{item.title}</h2>
+            <p>{item.body}</p>
+            <ul>
+              {item.outcomes.map((outcome) => <li>{outcome}</li>)}
+            </ul>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section note-section">
+    <div class="container note">
+      <h2>{copy.services.noteHeading}</h2>
+      <p>{copy.services.note}</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    padding-bottom: 1rem;
+  }
+
+  .page-title {
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    max-width: 12ch;
+  }
+
+  .narrow {
+    max-width: 48rem;
+  }
+
+  .services {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .service {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .service:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .service-index {
+    font-family: var(--font-display);
+    color: var(--brand);
+    font-weight: 750;
+    letter-spacing: -0.04em;
+  }
+
+  .service h2 {
+    font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+    margin-bottom: 0.55rem;
+  }
+
+  .service p {
+    color: var(--ink-muted);
+    max-width: 44rem;
+  }
+
+  .service ul {
+    margin: 1rem 0 0;
+    padding-left: 1.1rem;
+    color: var(--ink);
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .note-section {
+    padding-top: 0;
+  }
+
+  .note {
+    padding: 2rem;
+    border-radius: var(--radius);
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid var(--line);
+  }
+
+  .note h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .note p {
+    color: var(--ink-muted);
+    max-width: 48rem;
+  }
+
+  @media (min-width: 900px) {
+    .service {
+      grid-template-columns: 4rem 1fr;
+      gap: 1.5rem;
+      padding-block: 2rem;
+    }
+  }
+</style>

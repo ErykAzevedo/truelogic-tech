@@ -1,0 +1,161 @@
+---
+import type { Locale } from '../i18n/ui';
+import { t } from '../i18n/ui';
+import { pagePath } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = t(locale);
+---
+
+<section class="hero" aria-labelledby="hero-brand">
+  <div class="hero-atmosphere" aria-hidden="true">
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <div class="grid-fade"></div>
+    <div class="scan"></div>
+  </div>
+
+  <div class="container hero-content">
+    <p id="hero-brand" class="hero-brand reveal">TrueLogic</p>
+    <p class="hero-tagline reveal reveal-delay-1">{copy.meta.tagline}</p>
+    <h1 class="hero-title reveal reveal-delay-2">{copy.home.heroTitle}</h1>
+    <p class="hero-lead reveal reveal-delay-3">{copy.home.heroLead}</p>
+    <div class="hero-actions reveal reveal-delay-3">
+      <a class="btn btn-primary" href={pagePath(locale, 'contact')}>{copy.home.ctaPrimary}</a>
+      <a class="btn btn-ghost-light" href="#approach">{copy.home.ctaSecondary}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    min-height: min(92vh, 54rem);
+    display: grid;
+    align-items: end;
+    overflow: hidden;
+    color: var(--hero-ink);
+    background:
+      radial-gradient(900px 520px at 18% 20%, rgba(47, 168, 150, 0.28), transparent 60%),
+      radial-gradient(700px 480px at 88% 10%, rgba(18, 90, 110, 0.35), transparent 55%),
+      linear-gradient(165deg, #07151a 0%, #0b2a2f 42%, #12343a 100%);
+  }
+
+  .hero-atmosphere {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(8px);
+    opacity: 0.7;
+    animation: drift 14s ease-in-out infinite alternate;
+  }
+
+  .orb-a {
+    width: 28rem;
+    height: 28rem;
+    left: -8rem;
+    top: 10%;
+    background: radial-gradient(circle, rgba(56, 189, 168, 0.45), transparent 68%);
+  }
+
+  .orb-b {
+    width: 22rem;
+    height: 22rem;
+    right: -4rem;
+    bottom: 8%;
+    background: radial-gradient(circle, rgba(120, 190, 210, 0.28), transparent 70%);
+    animation-delay: -4s;
+  }
+
+  .grid-fade {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse at 40% 40%, black 20%, transparent 72%);
+    opacity: 0.5;
+  }
+
+  .scan {
+    position: absolute;
+    inset: -20% 0 auto;
+    height: 40%;
+    background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.06), transparent);
+    animation: sweep 7s ease-in-out infinite;
+  }
+
+  .hero-content {
+    padding-block: clamp(5.5rem, 14vh, 8.5rem) clamp(3.5rem, 8vh, 5.5rem);
+  }
+
+  .hero-brand {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 8vw, 5.6rem);
+    font-weight: 800;
+    letter-spacing: -0.055em;
+    line-height: 0.92;
+    max-width: 12ch;
+  }
+
+  .hero-tagline {
+    margin-top: 1rem;
+    font-size: 0.84rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(170, 230, 214, 0.92);
+  }
+
+  .hero-title {
+    margin-top: 1.35rem;
+    max-width: 14ch;
+    font-size: clamp(1.55rem, 3.4vw, 2.4rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: rgba(244, 250, 249, 0.96);
+  }
+
+  .hero-lead {
+    margin-top: 1.1rem;
+    max-width: 36rem;
+    font-size: clamp(1.02rem, 2vw, 1.18rem);
+    color: var(--hero-muted);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  @keyframes drift {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to { transform: translate3d(24px, -18px, 0) scale(1.06); }
+  }
+
+  @keyframes sweep {
+    0%, 100% { transform: translateY(0); opacity: 0.35; }
+    50% { transform: translateY(55vh); opacity: 0.7; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .orb,
+    .scan {
+      animation: none;
+    }
+  }
+</style>
