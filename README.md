@@ -40,12 +40,25 @@ npm run preview  # preview the production build
 
 The build output in `dist/` is plain static HTML/CSS/assets. Deploy options:
 
-- **Netlify** — connect the repo, build command `npm run build`, publish directory `dist`
-- **Vercel** — framework preset Astro (or static), output `dist`
-- **Cloudflare Pages** — build `npm run build`, output `dist`
-- **Any static host** — upload the contents of `dist/` (S3 + CloudFront, nginx, GitHub Pages, etc.)
+- **Cloudflare Pages (Wrangler)** — see `wrangler.toml` (`pages_build_output_dir = "dist"`):
+
+  ```bash
+  npm run build
+  npx wrangler pages project create truelogic-tech --production-branch=main
+  npx wrangler pages deploy dist --project-name=truelogic-tech
+  ```
+
+  Requires `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` (or `wrangler login`).
+
+- **Cloudflare Pages (Git)** — connect `ErykAzevedo/truelogic-tech`, build `npm run build`, output `dist`
+- **Netlify / Vercel** — build `npm run build`, publish/output `dist`
+- **Any static host** — upload the contents of `dist/`
 
 Set the canonical site URL in `astro.config.mjs` (`site: 'https://truelogic.tech'`) if the production domain differs.
+
+### GitHub + Cursor
+
+After the repo exists on GitHub, attach it to this Project via [Cursor Cloud Agent environments](https://cursor.com/dashboard/cloud-agents/environments) so future agents clone and work against `ErykAzevedo/truelogic-tech`.
 
 ## Project structure
 
