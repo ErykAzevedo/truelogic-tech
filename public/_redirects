@@ -1,0 +1,9 @@
+# Legacy /en/* bookmarks → unprefixed default locale (HTTP 308, no HTML meta refresh)
+/en / 308
+/en/ / 308
+/en/about /about/ 308
+/en/about/ /about/ 308
+/en/services /services/ 308
+/en/services/ /services/ 308
+/en/contact /contact/ 308
+/en/contact/ /contact/ 308

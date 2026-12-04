@@ -11,7 +11,8 @@ export default defineConfig({
     defaultLocale: 'en',
     locales: ['en', 'es', 'pt'],
     routing: {
-      prefixDefaultLocale: true,
+      // Serve English at `/` (no /en redirect flash). ES/PT stay prefixed.
+      prefixDefaultLocale: false,
     },
   },
   build: {
